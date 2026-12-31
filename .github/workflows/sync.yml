@@ -1,0 +1,38 @@
+name: Sync the OpenAPI file
+
+# Copies the file docs.reviewlake.io serves. Commits and makes a release only when it changed.
+
+on:
+  schedule:
+    - cron: "17 2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: sync
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and check the file
+        run: |
+          curl -fsSL --retry 3 https://docs.reviewlake.io/openapi.json -o new.json
+          jq -e '(.openapi | startswith("3.1")) and .info.title == "ReviewLake API" and (.paths | length > 0)' new.json
+          mv new.json openapi.json
+      - name: Commit and release a change
+        run: |
+          if git diff --quiet -- openapi.json; then echo "No change."; exit 0; fi
+          git config user.name ReviewLake
+          git config user.email hello@reviewlake.io
+          git commit -qm "Update the OpenAPI file" -- openapi.json
+          git push
+          tag="$(date -u +%Y-%m-%d)"
+          if gh release view "$tag" > /dev/null 2>&1; then tag="$tag.$GITHUB_RUN_NUMBER"; fi
+          gh release create "$tag" openapi.json --target "$(git rev-parse HEAD)" --title "$tag" \
+            --notes "The API's OpenAPI file changed. See the [changelog](https://docs.reviewlake.io/changelog?utm_source=github&utm_medium=reviewlake-openapi)."
