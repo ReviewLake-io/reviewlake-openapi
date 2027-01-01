@@ -249,7 +249,7 @@
           "Locations"
         ],
         "summary": "Add a location",
-        "description": "Two ways in. **From a link:** send one listing only; we find the business and load its reviews. **With details:** send `name`, `address` and up to 20 listings. Either way, add `client_reference_id` (your own ID for the location) to find it and match its reviews, jobs and webhooks in your system. The review history starts loading at once (`history_months` limits how far back). Each listing comes with its last 12 months of history; older history is a one-off $0.50 per listing per extra year.",
+        "description": "Two ways in. **From a link:** send one listing only; we find the business and load its reviews. **With details:** send `name`, `address` and up to 20 listings. Either way, add `client_reference_id` (your own ID for the location) to find it and match its reviews, jobs and webhooks in your system. The review history starts loading at once. Leave `history_months` out for 12 months; set it higher to load more (a one-off $0.50 per listing per extra year).",
         "operationId": "create_v1_locations_post",
         "requestBody": {
           "required": true,
@@ -339,7 +339,19 @@
             "title": "Add a location",
             "sidebarTitle": "Add a location"
           }
-        }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "javascript",
+            "label": "Node SDK",
+            "source": "import { ReviewLake } from \"reviewlake\"; // npm install reviewlake\n\nconst client = new ReviewLake(); // reads REVIEWLAKE_API_KEY\n\nconst location = await client.locations.create({\n  client_reference_id: \"hotel-042\",\n  listings: [{ publisher: \"maps.google.com\", url: \"https://maps.app.goo.gl/…\" }],\n});"
+          },
+          {
+            "lang": "python",
+            "label": "Python SDK",
+            "source": "from reviewlake import ReviewLake  # pip install reviewlake\n\nclient = ReviewLake()  # reads REVIEWLAKE_API_KEY\n\nlocation = client.locations.create(\n    client_reference_id=\"hotel-042\",\n    listings=[{\"publisher\": \"maps.google.com\", \"url\": \"https://maps.app.goo.gl/…\"}],\n)"
+          }
+        ]
       },
       "get": {
         "tags": [
@@ -448,7 +460,19 @@
             "title": "List locations",
             "sidebarTitle": "List locations"
           }
-        }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "javascript",
+            "label": "Node SDK",
+            "source": "import { ReviewLake } from \"reviewlake\"; // npm install reviewlake\n\nconst client = new ReviewLake(); // reads REVIEWLAKE_API_KEY\n\nconst locations = await client.locations.list();"
+          },
+          {
+            "lang": "python",
+            "label": "Python SDK",
+            "source": "from reviewlake import ReviewLake  # pip install reviewlake\n\nclient = ReviewLake()  # reads REVIEWLAKE_API_KEY\n\nlocations = client.locations.list()"
+          }
+        ]
       }
     },
     "/v1/locations/{location_id}": {
@@ -547,7 +571,19 @@
             "title": "Get a location",
             "sidebarTitle": "Get a location"
           }
-        }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "javascript",
+            "label": "Node SDK",
+            "source": "import { ReviewLake } from \"reviewlake\"; // npm install reviewlake\n\nconst client = new ReviewLake(); // reads REVIEWLAKE_API_KEY\n\nconst location = await client.locations.get(\"loc_0356KWz8Rk2Fh7Lq1Tn4Vb\");"
+          },
+          {
+            "lang": "python",
+            "label": "Python SDK",
+            "source": "from reviewlake import ReviewLake  # pip install reviewlake\n\nclient = ReviewLake()  # reads REVIEWLAKE_API_KEY\n\nlocation = client.locations.get(\"loc_0356KWz8Rk2Fh7Lq1Tn4Vb\")"
+          }
+        ]
       },
       "patch": {
         "tags": [
@@ -665,7 +701,19 @@
             "title": "Update a location",
             "sidebarTitle": "Update a location"
           }
-        }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "javascript",
+            "label": "Node SDK",
+            "source": "import { ReviewLake } from \"reviewlake\"; // npm install reviewlake\n\nconst client = new ReviewLake(); // reads REVIEWLAKE_API_KEY\n\nconst location = await client.locations.update(\"loc_0356KWz8Rk2Fh7Lq1Tn4Vb\", {\n  metadata: { crm_id: \"A-991\" },\n});"
+          },
+          {
+            "lang": "python",
+            "label": "Python SDK",
+            "source": "from reviewlake import ReviewLake  # pip install reviewlake\n\nclient = ReviewLake()  # reads REVIEWLAKE_API_KEY\n\nlocation = client.locations.update(\n    \"loc_0356KWz8Rk2Fh7Lq1Tn4Vb\",\n    metadata={\"crm_id\": \"A-991\"},\n)"
+          }
+        ]
       },
       "delete": {
         "tags": [
@@ -756,7 +804,19 @@
             "title": "Delete a location",
             "sidebarTitle": "Delete a location"
           }
-        }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "javascript",
+            "label": "Node SDK",
+            "source": "import { ReviewLake } from \"reviewlake\"; // npm install reviewlake\n\nconst client = new ReviewLake(); // reads REVIEWLAKE_API_KEY\n\nawait client.locations.delete(\"loc_0356KWz8Rk2Fh7Lq1Tn4Vb\");"
+          },
+          {
+            "lang": "python",
+            "label": "Python SDK",
+            "source": "from reviewlake import ReviewLake  # pip install reviewlake\n\nclient = ReviewLake()  # reads REVIEWLAKE_API_KEY\n\nclient.locations.delete(\"loc_0356KWz8Rk2Fh7Lq1Tn4Vb\")"
+          }
+        ]
       }
     },
     "/v1/locations/{location_id}/refresh": {
@@ -873,7 +933,19 @@
             "title": "Check for new reviews now",
             "sidebarTitle": "Check for new reviews now"
           }
-        }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "javascript",
+            "label": "Node SDK",
+            "source": "import { ReviewLake } from \"reviewlake\"; // npm install reviewlake\n\nconst client = new ReviewLake(); // reads REVIEWLAKE_API_KEY\n\nconst jobs = await client.locations.refresh(\"loc_0356KWz8Rk2Fh7Lq1Tn4Vb\");"
+          },
+          {
+            "lang": "python",
+            "label": "Python SDK",
+            "source": "from reviewlake import ReviewLake  # pip install reviewlake\n\nclient = ReviewLake()  # reads REVIEWLAKE_API_KEY\n\njobs = client.locations.refresh(\"loc_0356KWz8Rk2Fh7Lq1Tn4Vb\")"
+          }
+        ]
       }
     },
     "/v1/locations/{location_id}/reviews": {
@@ -1292,7 +1364,19 @@
             "title": "List reviews",
             "sidebarTitle": "List reviews"
           }
-        }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "javascript",
+            "label": "Node SDK",
+            "source": "import { ReviewLake } from \"reviewlake\"; // npm install reviewlake\n\nconst client = new ReviewLake(); // reads REVIEWLAKE_API_KEY\n\n// Every page, newest first. For one page, use client.reviews.list.\nfor await (const review of client.reviews.iterate({ location_id: \"loc_0356KWz8Rk2Fh7Lq1Tn4Vb\" })) {\n  console.log(review.posted_at, review.rating, review.text);\n}"
+          },
+          {
+            "lang": "python",
+            "label": "Python SDK",
+            "source": "from reviewlake import ReviewLake  # pip install reviewlake\n\nclient = ReviewLake()  # reads REVIEWLAKE_API_KEY\n\n# Every page, newest first. For one page, use client.reviews.list.\nfor review in client.reviews.iterate(location_id=\"loc_0356KWz8Rk2Fh7Lq1Tn4Vb\"):\n    print(review[\"posted_at\"], review[\"rating\"], review[\"text\"])"
+          }
+        ]
       }
     },
     "/v1/jobs": {
@@ -1704,7 +1788,19 @@
             "title": "Get a job",
             "sidebarTitle": "Get a job"
           }
-        }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "javascript",
+            "label": "Node SDK",
+            "source": "import { ReviewLake } from \"reviewlake\"; // npm install reviewlake\n\nconst client = new ReviewLake(); // reads REVIEWLAKE_API_KEY\n\nconst job = await client.jobs.get(\"job_0356L2bT8wQe1Rk5Mz3Hn7\");"
+          },
+          {
+            "lang": "python",
+            "label": "Python SDK",
+            "source": "from reviewlake import ReviewLake  # pip install reviewlake\n\nclient = ReviewLake()  # reads REVIEWLAKE_API_KEY\n\njob = client.jobs.get(\"job_0356L2bT8wQe1Rk5Mz3Hn7\")"
+          }
+        ]
       }
     },
     "/v1/jobs/{job_id}/reviews": {
@@ -1845,7 +1941,19 @@
             "title": "List a job's reviews",
             "sidebarTitle": "List a job's reviews"
           }
-        }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "javascript",
+            "label": "Node SDK",
+            "source": "import { ReviewLake } from \"reviewlake\"; // npm install reviewlake\n\nconst client = new ReviewLake(); // reads REVIEWLAKE_API_KEY\n\nfor await (const review of client.jobs.reviews(\"job_0356L2bT8wQe1Rk5Mz3Hn7\")) {\n  console.log(review.review_id, review.rating);\n}"
+          },
+          {
+            "lang": "python",
+            "label": "Python SDK",
+            "source": "from reviewlake import ReviewLake  # pip install reviewlake\n\nclient = ReviewLake()  # reads REVIEWLAKE_API_KEY\n\nfor review in client.jobs.reviews(\"job_0356L2bT8wQe1Rk5Mz3Hn7\"):\n    print(review[\"review_id\"], review[\"rating\"])"
+          }
+        ]
       }
     },
     "/v1/jobs/{job_id}/webhooks": {
@@ -2204,8 +2312,8 @@
         "tags": [
           "Billing"
         ],
-        "summary": "Get this month's bill",
-        "description": "This month so far, line by line: successful checks by listing band, free checks, the monthly minimum if it applies, and what was free (failed checks, lookups, reviews). `estimate` is the month-end total if your listings keep their check intervals.",
+        "summary": "Get the current bill",
+        "description": "Your billing cycle so far, line by line: listings by volume band, the monthly minimum if it applies, and what was free (failed checks, lookups, reviews). A listing tracked at any time in the cycle costs one full month. `listing_summary` says how many, as locations and sites. `estimate` is the cycle's total if you keep today's listings. `priced_per` is `check` for a cycle still billed per successful check; its lines are of kind `checks`.",
         "operationId": "current_v1_billing_current_get",
         "responses": {
           "200": {
@@ -2272,8 +2380,8 @@
         "x-mint": {
           "href": "/api-reference/get-billing-current",
           "metadata": {
-            "title": "Get this month's bill",
-            "sidebarTitle": "Get this month's bill"
+            "title": "Get the current bill",
+            "sidebarTitle": "Get the current bill"
           }
         }
       }
@@ -2284,7 +2392,7 @@
           "Billing"
         ],
         "summary": "List statements",
-        "description": "Each closed month, newest first. A month is closed on the 1st of the next.",
+        "description": "Each finished billing cycle, newest first.",
         "operationId": "statements_v1_billing_statements_get",
         "responses": {
           "200": {
@@ -2363,7 +2471,7 @@
           "Billing"
         ],
         "summary": "Get a statement",
-        "description": "A closed month's bill, frozen with the rates used.",
+        "description": "A finished billing cycle's bill, frozen with the rates used.",
         "operationId": "statement_v1_billing_statements__statement_id__get",
         "parameters": [
           {
@@ -2807,7 +2915,19 @@
             "title": "List webhook endpoints",
             "sidebarTitle": "List webhook endpoints"
           }
-        }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "javascript",
+            "label": "Node SDK",
+            "source": "import { ReviewLake } from \"reviewlake\"; // npm install reviewlake\n\nconst client = new ReviewLake(); // reads REVIEWLAKE_API_KEY\n\nconst webhooks = await client.webhooks.list();"
+          },
+          {
+            "lang": "python",
+            "label": "Python SDK",
+            "source": "from reviewlake import ReviewLake  # pip install reviewlake\n\nclient = ReviewLake()  # reads REVIEWLAKE_API_KEY\n\nwebhooks = client.webhooks.list()"
+          }
+        ]
       },
       "post": {
         "tags": [
@@ -2894,7 +3014,19 @@
             "title": "Create a webhook endpoint",
             "sidebarTitle": "Create a webhook endpoint"
           }
-        }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "javascript",
+            "label": "Node SDK",
+            "source": "import { ReviewLake } from \"reviewlake\"; // npm install reviewlake\n\nconst client = new ReviewLake(); // reads REVIEWLAKE_API_KEY\n\nconst webhook = await client.webhooks.create({\n  url: \"https://your-app.example/hooks/reviewlake\",\n  events: [\"reviews.new\", \"reviews.updated\"],\n});\nconsole.log(webhook.secret); // shown once"
+          },
+          {
+            "lang": "python",
+            "label": "Python SDK",
+            "source": "from reviewlake import ReviewLake  # pip install reviewlake\n\nclient = ReviewLake()  # reads REVIEWLAKE_API_KEY\n\nwebhook = client.webhooks.create(\n    \"https://your-app.example/hooks/reviewlake\",\n    [\"reviews.new\", \"reviews.updated\"],\n)\nprint(webhook[\"secret\"])  # shown once"
+          }
+        ]
       }
     },
     "/v1/webhooks/{webhook_id}": {
@@ -3004,7 +3136,19 @@
             "title": "Update a webhook endpoint",
             "sidebarTitle": "Update a webhook endpoint"
           }
-        }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "javascript",
+            "label": "Node SDK",
+            "source": "import { ReviewLake } from \"reviewlake\"; // npm install reviewlake\n\nconst client = new ReviewLake(); // reads REVIEWLAKE_API_KEY\n\nconst webhook = await client.webhooks.update(\"wh_0356N2cT9wNf6Ui1Px4Gr0\", { enabled: false });"
+          },
+          {
+            "lang": "python",
+            "label": "Python SDK",
+            "source": "from reviewlake import ReviewLake  # pip install reviewlake\n\nclient = ReviewLake()  # reads REVIEWLAKE_API_KEY\n\nwebhook = client.webhooks.update(\"wh_0356N2cT9wNf6Ui1Px4Gr0\", enabled=False)"
+          }
+        ]
       },
       "delete": {
         "tags": [
@@ -3095,7 +3239,19 @@
             "title": "Delete a webhook endpoint",
             "sidebarTitle": "Delete a webhook endpoint"
           }
-        }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "javascript",
+            "label": "Node SDK",
+            "source": "import { ReviewLake } from \"reviewlake\"; // npm install reviewlake\n\nconst client = new ReviewLake(); // reads REVIEWLAKE_API_KEY\n\nawait client.webhooks.delete(\"wh_0356N2cT9wNf6Ui1Px4Gr0\");"
+          },
+          {
+            "lang": "python",
+            "label": "Python SDK",
+            "source": "from reviewlake import ReviewLake  # pip install reviewlake\n\nclient = ReviewLake()  # reads REVIEWLAKE_API_KEY\n\nclient.webhooks.delete(\"wh_0356N2cT9wNf6Ui1Px4Gr0\")"
+          }
+        ]
       }
     },
     "/v1/webhooks/{webhook_id}/test": {
@@ -3195,7 +3351,19 @@
             "title": "Send a test event",
             "sidebarTitle": "Send a test event"
           }
-        }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "javascript",
+            "label": "Node SDK",
+            "source": "import { ReviewLake } from \"reviewlake\"; // npm install reviewlake\n\nconst client = new ReviewLake(); // reads REVIEWLAKE_API_KEY\n\nconst delivery = await client.webhooks.sendTest(\"wh_0356N2cT9wNf6Ui1Px4Gr0\");"
+          },
+          {
+            "lang": "python",
+            "label": "Python SDK",
+            "source": "from reviewlake import ReviewLake  # pip install reviewlake\n\nclient = ReviewLake()  # reads REVIEWLAKE_API_KEY\n\ndelivery = client.webhooks.send_test(\"wh_0356N2cT9wNf6Ui1Px4Gr0\")"
+          }
+        ]
       }
     },
     "/v1/webhooks/{webhook_id}/deliveries": {
@@ -3612,7 +3780,19 @@
             "title": "List events",
             "sidebarTitle": "List events"
           }
-        }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "javascript",
+            "label": "Node SDK",
+            "source": "import { ReviewLake } from \"reviewlake\"; // npm install reviewlake\n\nconst client = new ReviewLake(); // reads REVIEWLAKE_API_KEY\n\n// Oldest first, from the last 30 days.\nfor await (const event of client.events.iterate()) {\n  console.log(event.event_id, event.event_type);\n}"
+          },
+          {
+            "lang": "python",
+            "label": "Python SDK",
+            "source": "from reviewlake import ReviewLake  # pip install reviewlake\n\nclient = ReviewLake()  # reads REVIEWLAKE_API_KEY\n\n# Oldest first, from the last 30 days.\nfor event in client.events.iterate():\n    print(event[\"event_id\"], event[\"event_type\"])"
+          }
+        ]
       }
     },
     "/v1/events/{event_id}": {
@@ -3798,6 +3978,11 @@
           "check_interval_hours": {
             "type": "integer",
             "title": "Check Interval Hours"
+          },
+          "default_history_months": {
+            "type": "integer",
+            "title": "Default History Months",
+            "description": "How many months of reviews a new listing loads when you leave `history_months` out."
           }
         },
         "additionalProperties": false,
@@ -3806,7 +3991,8 @@
           "account_id",
           "name",
           "publishers",
-          "check_interval_hours"
+          "check_interval_hours",
+          "default_history_months"
         ],
         "title": "AccountOut",
         "examples": [
@@ -3820,7 +4006,8 @@
                 "name": "Google"
               }
             ],
-            "check_interval_hours": 24
+            "check_interval_hours": 24,
+            "default_history_months": 12
           }
         ]
       },
@@ -4023,6 +4210,8 @@
           "kind": {
             "type": "string",
             "enum": [
+              "listings",
+              "prepaid_listings",
               "checks",
               "free_checks",
               "trial_checks",
@@ -4118,6 +4307,26 @@
             ],
             "title": "Trial Ends"
           },
+          "priced_per": {
+            "type": "string",
+            "enum": [
+              "listing",
+              "check"
+            ],
+            "title": "Priced Per",
+            "default": "check"
+          },
+          "listing_summary": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Listing Summary"
+          },
           "rates": {
             "$ref": "#/components/schemas/Rates"
           },
@@ -4184,6 +4393,8 @@
             "currency": "USD",
             "billing_type": "standard",
             "trial_ends": null,
+            "priced_per": "listing",
+            "listing_summary": "500 locations × 2 sites = 1,000 listings",
             "rates": {
               "check_rates": [
                 {
@@ -4199,23 +4410,37 @@
                   "price_per_check": "0.004"
                 }
               ],
+              "listing_rates": [
+                {
+                  "from_listing": 1,
+                  "price_per_listing": "0.18"
+                },
+                {
+                  "from_listing": 1000,
+                  "price_per_listing": "0.15"
+                },
+                {
+                  "from_listing": 10000,
+                  "price_per_listing": "0.12"
+                }
+              ],
               "monthly_minimum": "49.00",
               "free_checks_per_month": 0
             },
             "lines": [
               {
-                "kind": "checks",
-                "description": "Successful checks, listings 1 to 999",
-                "quantity": 14985,
-                "unit_price": "0.006",
-                "amount": "89.91"
+                "kind": "listings",
+                "description": "Listings 1 to 999, checked every 24 hours",
+                "quantity": 999,
+                "unit_price": "0.18",
+                "amount": "179.82"
               },
               {
-                "kind": "checks",
-                "description": "Successful checks, listings 1,000 to 9,999",
-                "quantity": 6000,
-                "unit_price": "0.005",
-                "amount": "30.00"
+                "kind": "listings",
+                "description": "Listings 1,000 to 9,999, checked every 24 hours",
+                "quantity": 1,
+                "unit_price": "0.15",
+                "amount": "0.15"
               },
               {
                 "kind": "failed_checks",
@@ -4239,19 +4464,19 @@
                 "amount": "0.00"
               }
             ],
-            "total": "119.91",
+            "total": "179.97",
             "cycle": {
               "from": "2026-11-30",
               "to": "2026-12-29",
               "type": "plan",
               "minimum": "49.00",
               "paid": "49.00",
-              "due": "70.91",
+              "due": "130.97",
               "due_on": "2026-12-30",
               "renews": true,
               "invoice_number": null
             },
-            "estimate": "238.40"
+            "estimate": "179.97"
           }
         ]
       },
@@ -5998,6 +6223,25 @@
           }
         ]
       },
+      "ListingRate": {
+        "properties": {
+          "from_listing": {
+            "type": "integer",
+            "title": "From Listing"
+          },
+          "price_per_listing": {
+            "type": "string",
+            "title": "Price Per Listing"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "from_listing",
+          "price_per_listing"
+        ],
+        "title": "ListingRate"
+      },
       "LocationCreate": {
         "properties": {
           "client_reference_id": {
@@ -6081,7 +6325,8 @@
                 "type": "null"
               }
             ],
-            "title": "History Months"
+            "title": "History Months",
+            "description": "How many months of reviews to load. Leave it out for 12 months; set it higher to load more (one-off price per extra year)."
           }
         },
         "additionalProperties": false,
@@ -6493,6 +6738,10 @@
             "type": "object",
             "title": "Listing Count By Status"
           },
+          "listing_summary": {
+            "type": "string",
+            "title": "Listing Summary"
+          },
           "reviews": {
             "$ref": "#/components/schemas/ReviewCounts"
           },
@@ -6505,6 +6754,7 @@
         "required": [
           "location_count",
           "listing_count_by_status",
+          "listing_summary",
           "reviews",
           "usage_this_month"
         ],
@@ -6520,6 +6770,7 @@
               "paused": 1,
               "failed": 0
             },
+            "listing_summary": "93 locations × 1 site = 93 listings",
             "reviews": {
               "total_count": 41210,
               "last_7_days_count": 318,
@@ -6614,6 +6865,13 @@
             },
             "type": "array",
             "title": "Check Rates"
+          },
+          "listing_rates": {
+            "items": {
+              "$ref": "#/components/schemas/ListingRate"
+            },
+            "type": "array",
+            "title": "Listing Rates"
           },
           "monthly_minimum": {
             "type": "string",
@@ -7043,6 +7301,26 @@
               }
             ],
             "title": "Trial Ends"
+          },
+          "priced_per": {
+            "type": "string",
+            "enum": [
+              "listing",
+              "check"
+            ],
+            "title": "Priced Per",
+            "default": "check"
+          },
+          "listing_summary": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Listing Summary"
           },
           "rates": {
             "$ref": "#/components/schemas/Rates"
@@ -8477,7 +8755,7 @@
     "listing.failed": {
       "post": {
         "summary": "listing.failed",
-        "description": "A listing failed 3 checks in a row.",
+        "description": "A listing failed 3 checks in a row, or its link leads to no business.",
         "operationId": "event-listing-failed",
         "requestBody": {
           "required": true,
